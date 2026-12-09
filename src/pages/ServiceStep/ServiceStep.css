@@ -1,0 +1,72 @@
+/* src/pages/ServiceSelection.css */
+.service-page { max-width: 800px; margin: 0 auto; }
+.page-title { margin-bottom: 30px; font-size: 22px; }
+.accordion-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 40px; }
+
+.accordion-item {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.accordion-item.selected { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  cursor: pointer;
+  gap: 15px;
+}
+
+.radio-circle {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--color-primary);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-white);
+}
+.accordion-item.selected .radio-circle { background: var(--color-primary); }
+
+.service-info { flex-grow: 1; text-align: left; }
+.service-info h4 { font-family: var(--font-sans); font-size: 16px; font-weight: bold; margin-bottom: 4px; color: var(--color-text); }
+.service-info p { font-size: 12px; color: var(--color-text-muted); }
+
+.service-meta { text-align: right; white-space: nowrap; margin-right: 15px; }
+.price { font-weight: bold; display: block; }
+.time { font-size: 12px; color: var(--color-text-muted); }
+
+.expand-btn {
+  background: none; border: none; cursor: pointer; color: var(--color-primary);
+}
+
+.accordion-body {
+  background: #e3ebdf; /* Светло-зеленый фон для деталей */
+  padding: 20px;
+  text-align: left;
+  font-size: 14px;
+  border-top: 1px solid var(--color-border);
+  animation: slideDown 0.3s ease;
+}
+.accordion-body ul { margin-top: 10px; margin-left: 20px; }
+
+.navigation-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+.btn-arrow {
+  width: 40px; height: 40px; border-radius: 50%;
+  background-color: var(--color-primary); color: white;
+  border: none; cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-arrow.secondary { background-color: #aebda3; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .accordion-header { flex-wrap: wrap; }
+  .service-meta { width: 100%; text-align: left; margin: 10px 0 0 35px; display: flex; gap: 15px; }
+  .expand-btn { margin-left: auto; }
+}

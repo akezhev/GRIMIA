@@ -1,0 +1,73 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  /* Цветовая палитра из вашего дизайна */
+  --color-primary: #7d8e71; /* Шалфейный зеленый */
+  --color-primary-dark: #5d6b53;
+  --color-bg: #f5f3eb; /* Светло-кремовый фон */
+  --color-card-bg: #f9f8f4;
+  --color-text: #333333;
+  --color-text-muted: #777777;
+  --color-white: #ffffff;
+  --color-border: #e0ded5;
+
+  /* Базовые настройки */
+  --font-family: 'Tinos', serif; /* Для заголовков */
+  --font-sans: 'Tinos', sans-serif; /* Для основного текста (Tinos — это засечный шрифт, но fallback оставляем) */
+  --border-radius: 12px;
+  --max-width: 1000px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* Общие стили для заголовков */
+h1, h2, h3 {
+  font-family: var(--font-family);
+  color: var(--color-primary-dark);
+  font-weight: normal;
+  text-align: center;
+}
+
+/* --- Утилитарные классы для текста --- */
+.text-italic {
+  font-style: italic;
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+/* Кнопки */
+.btn {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Контейнер для ограничения ширины контента */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}

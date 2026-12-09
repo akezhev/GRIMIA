@@ -1,10 +1,21 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+// src/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
+import App from './App.jsx';
+
+import './styles/global.css';
+
+
+const rootElement = document.getElementById('root');
+ReactDOM.createRoot(rootElement).render(
+  <React.StrictMode>
+    {/* 
+      Обратите внимание: провайдеры (BookingProvider) и роутер (BrowserRouter) 
+      мы обернули внутри файла App.jsx. 
+      Это сделано для того, чтобы main.jsx оставался максимально чистым 
+      и отвечал только за "запуск двигателя".
+    */}
     <App />
-  </StrictMode>,
-)
+  </React.StrictMode>
+);

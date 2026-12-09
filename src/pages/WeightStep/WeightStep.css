@@ -1,0 +1,42 @@
+/* src/pages/WeightStep/WeightStep.css */
+.weight-page {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.weight-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* Выравниваем карточки по нижнему краю, как на макете */
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.weight-card {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weight-card:hover {
+  transform: translateY(-8px);
+}
+
+.weight-image-wrapper img {
+  border-radius: var(--border-radius);
+  object-fit: contain;
+  max-width: 100%;
+  height: auto;
+}
+
+.weight-card p {
+  margin-top: 15px;
+  font-weight: bold;
+  color: var(--color-primary-dark);
+  font-size: 16px;
+}
