@@ -5,20 +5,17 @@
   background-color: var(--color-bg);
 }
 
-/* --- Шапка --- */
+/* --------------------------- Шапка ------------------------------ */
 .site-header {
   background-color: var(--color-primary);
   width: 100%;
-  overflow: hidden;
+  overflow: hidden; /* Защита от горизонтальной прокрутки */
 }
 
 /* Контейнер для картинки и логотипа */
 .header-image-container {
-  position: relative; /* ВАЖНО: Делает контейнер точкой отсчета для absolute-элементов */
+  position: relative; /* Точка отсчета для absolute-элементов */
   width: 100%;
-  display: flex;
-  justify-content: center;
-
 }
 
 .header-main-img {
@@ -29,17 +26,20 @@
 
 /* --- Стили логотипа --- */
 .logo-link {
-  position: absolute; /* Позволяет накладывать элемент поверх других */
-  top: 80px; /* Отступ сверху */
-  left: 45%; /* Сдвигает левый край логотипа на середину экрана */
-  transform: translateX(-50%); /* Возвращает логотип ровно на центр */
-  z-index: 10; /* Гарантирует, что логотип будет поверх картинки */
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 35%;          /* Логотип занимает половину ширины картинки */
+  max-width: 800px;    /* Но не больше 800px */
   display: block;
 }
 
 .logo-img {
-  width: 140%;
-  max-width: 800px; /* Максимальная ширина логотипа */
+    display: block;
+  margin: 0 auto;
+  width: 100%;         /* Картинка растянется на всю ширину родителя */
   height: auto;
   object-fit: contain;
 }
@@ -48,6 +48,8 @@
 .hero-btn {
   position: absolute;
   bottom: 30px;
+  left: 50%; /* ДОБАВЛЕНО: выравнивание по центру */
+  transform: translateX(-50%); /* ДОБАВЛЕНО: точный центр */
   background-color: rgba(125, 142, 113, 0.8);
   color: white;
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -59,6 +61,7 @@
   backdrop-filter: blur(4px);
   transition: background-color 0.3s;
   z-index: 10;
+  white-space: nowrap; /* Чтобы текст на кнопке не переносился на новую строку */
 }
 
 .hero-btn:hover {
@@ -70,38 +73,47 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  margin: 30px auto;
+  margin: 40px auto 0 auto;
   max-width: 800px;
+  width: 100%;
   padding: 0 20px;
 }
 
 .progress-text {
   font-size: 13px;
-  color: #888;
+  color: #888888;
   white-space: nowrap;
   font-family: var(--font-sans);
 }
 
 .progress-bar-bg {
-  flex-grow: 1;
-  height: 2px;
+  flex-grow: 1; /* Занимает всё оставшееся место */
+  display: flex;
+  gap: 5px;
+  /* УБРАНО: width: 100% (излишне при наличии flex-grow: 1) */
+}
+
+/* Одна серая полоска */
+.progress-segment {
+  flex: 1;
+  height: 3px;
   background-color: #d1d1d1;
-  position: relative;
+  transition: background-color 0.3s ease;
+  border-radius: 2px;
 }
 
-.progress-bar-fill {
-  height: 100%;
+/* Активная (зеленая) полоска */
+.progress-segment.active {
   background-color: var(--color-primary);
-  transition: width 0.3s ease;
 }
 
-/* --- Основной контент --- */
+/* -------------------- Основной контент ------------------- */
 .main-content {
   flex-grow: 1;
   padding-bottom: 60px;
 }
 
-/* --- Подвал --- */
+/* -------------------------- Подвал ----------------------- */
 .footer {
   background-color: #b5c4ab;
   color: #2c3328;
@@ -153,15 +165,27 @@
 
 /* --- Адаптивность для мобильных --- */
 @media (max-width: 768px) {
-  .footer-content { flex-direction: column; text-align: center; }
-  .footer-left h3, .footer-right, .footer-left { text-align: center; }
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-left h3, .footer-right, .footer-left {
+    text-align: center;
+  }
 
   .logo-link {
-    top: 45px; /* На телефонах делаем отступ меньше */
+    top: 35px;
+    width: auto;          /* ← ДОБАВИТЬ: сжимается до размера картинки */
+    max-width: 200px;     /* ← ДОБАВИТЬ: но не шире 200px */
   }
   .logo-img {
-    max-width: 200px; /* Уменьшаем логотип для мобильных экранов */
+      width: 100%;          /* ← МЕНЯЕМ: картинка заполняет уменьшенный контейнер */
+    max-width: 200px;
   }
+
+    .progress-container {
+      margin-top: 30px; /* Чуть меньше отступ на телефонах */
+    }
 
   .hero-btn {
     bottom: 15px;

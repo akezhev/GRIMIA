@@ -12,7 +12,7 @@ export const Home = () => {
   };
 
   return (
-    <div className="home-page container" id="pet-selection">
+    <div className="home-page" id="pet-selection">
 
       <h2 className="home-title">Для кого подберём уход?</h2>
 
@@ -37,11 +37,6 @@ export const Home = () => {
         </div>
       </section>
 
-      <div className="next-step-btn">
-        <button className="btn-arrow" onClick={() => navigate('/weight')}>
-          →
-        </button>
-      </div>
     </div>
   );
 };

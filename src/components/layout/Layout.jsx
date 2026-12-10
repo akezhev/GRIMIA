@@ -19,10 +19,10 @@ export const Layout = () => {
 
   return (
     <div className="layout">
-      {/* Шапка сайта */}
+
       <header className="site-header">
         <div className="header-image-container">
-          {/* 1. Картинка с животными */}
+
           <img src="/images/dog&cat.png" alt="Груминг" className="header-main-img" />
 
           {/* 2. Логотип (теперь внутри контейнера с картинкой) */}
@@ -43,13 +43,17 @@ export const Layout = () => {
       </header>
 
       {/* Прогресс-бар */}
-      <div className="progress-container container">
+      <div className="progress-container">
         <span className="progress-text">Шаг {currentStep} из {totalSteps}</span>
         <div className="progress-bar-bg">
-          <div
-            className="progress-bar-fill"
-            style={{ width: `${(currentStep / totalSteps) * 100}%` }}
-          ></div>
+          {/* Генерируем 7 сегментов */}
+          {[...Array(totalSteps)].map((_, index) => (
+            <div
+              key={index}
+              // Если индекс текущего сегмента меньше текущего шага, он становится зеленым (active)
+              className={`progress-segment ${index < currentStep ? 'active' : ''}`}
+            ></div>
+          ))}
         </div>
       </div>
 

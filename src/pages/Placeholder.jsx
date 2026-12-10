@@ -1,4 +1,3 @@
-// src/pages/Placeholder.jsx
 import { useNavigate } from 'react-router-dom';
 
 export const Placeholder = ({ title }) => {
@@ -10,9 +9,10 @@ export const Placeholder = ({ title }) => {
       <p style={{ marginTop: '20px', color: 'var(--color-text-muted)' }}>
         Этот экран находится в разработке. Скоро здесь появится функционал.
       </p>
+
+      {/* Оставляем только кнопку НАЗАД */}
       <div className="navigation-buttons" style={{ justifyContent: 'center', marginTop: '30px' }}>
-        <button className="btn" onClick={() => navigate(-1)}>← Назад</button>
-        <button className="btn" onClick={() => navigate(1)} style={{ marginLeft: '10px' }}>Далее →</button>
+        <button className="btn-arrow secondary" onClick={() => navigate(-1)}>←</button>
       </div>
     </div>
   );
