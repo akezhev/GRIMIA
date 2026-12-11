@@ -65,6 +65,7 @@
 }
 
 .hero-btn:hover {
+    border: 2px solid #f5f3eb;
   background-color: var(--color-primary-dark);
 }
 
